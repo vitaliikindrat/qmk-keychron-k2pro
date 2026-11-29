@@ -1,0 +1,38 @@
+# Hand-written to mirror keymap/keymap.c — update both.
+layout: {qmk_info_json: keymap-drawer/k2_pro.info.json, layout_name: LAYOUT_ansi_84}
+layers:
+  LINUX:
+    - [Esc, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, PrtSc, Del, light]
+    - ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', Bksp, PgUp]
+    - [Tab, Q, W, E, R, T, Y, U, I, O, P, '[', ']', '\', PgDn]
+    - [{t: Esc, h: NAV, type: nav}, A, S, D, F, G, H, J, K, L, ;, "'", Enter, Home]
+    - [Shift, Z, X, C, V, B, N, M, ',', ., /, Shift, ↑, End]
+    - [Ctrl, Super, Alt, Space, Alt, Fn, Ctrl, ←, ↓, →]
+  MAC:
+    - [Esc, {t: F1, s: bri −}, {t: F2, s: bri +}, {t: F3, s: mctl}, {t: F4, s: lpad}, {t: F5, s: light −}, {t: F6, s: light +}, {t: F7, s: prev}, {t: F8, s: play}, {t: F9, s: next}, {t: F10, s: mute}, {t: F11, s: vol −}, {t: F12, s: vol +}, snap, Del, light]
+    - ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', Bksp, PgUp]
+    - [Tab, Q, W, E, R, T, Y, U, I, O, P, '[', ']', '\', PgDn]
+    - [{t: Esc, h: NAV, type: nav}, A, S, D, F, G, H, J, K, L, ;, "'", Enter, Home]
+    - [Shift, Z, X, C, V, B, N, M, ',', ., /, Shift, ↑, End]
+    - [Ctrl, Opt, Cmd, Space, Cmd, Fn, Ctrl, ←, ↓, →]
+  NAV:
+    - ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']
+    - ['`', {t: ws1, s: Super 1}, {t: ws2, s: Super 2}, {t: ws3, s: Super 3}, {t: ws4, s: Super 4}, {t: ws5, s: Super 5}, '', '', '', '', '', '', '', Del, '']
+    - ['', '', '', '', '', '', {t: ⇧Y, s: yank ln}, {t: Ctrl U, s: ½ pg up}, {t: Alt I, s: hx}, {t: Alt O, s: expand}, {t: Alt P, s: hx}, {t: Alt N, s: hx}, '', '', '']
+    - [{type: held, t: NAV}, {t: ⇧A, s: append}, {t: Alt S, s: cursors}, {t: Ctrl D, s: ½ pg dn}, '', {t: ⇧G, s: hx}, {t: ←, type: nav}, {t: ↓, type: nav}, {t: ↑, type: nav}, {t: →, type: nav}, {t: Alt ;, s: flip sel}, '', '', '']
+    - ['', {t: zz, s: centre}, {t: ⇧X, s: hx}, {t: copy, s: Ctrl ⇧C}, {t: paste, s: Ctrl ⇧V}, '', {t: Home, type: nav}, {t: PgDn, type: nav}, {t: PgUp, type: nav}, {t: End, type: nav}, '', '', '', '']
+    - ['', '', '', '', '', '', '', '', '', '']
+  MACNAV:
+    - ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']
+    - ['', {t: desk 1, s: Ctrl 1}, {t: desk 2, s: Ctrl 2}, {t: desk 3, s: Ctrl 3}, {t: desk 4, s: Ctrl 4}, {t: desk 5, s: Ctrl 5}, '', '', '', '', '', '', '', '', '']
+    - ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '']
+    - [{type: held, t: NAV}, '', '', '', '', '', '', '', '', '', '', '', '', '']
+    - ['', '', '', {t: copy, s: Cmd C}, {t: paste, s: Cmd V}, '', '', '', '', '', '', '', '', '']
+    - ['', '', '', '', '', '', '', '', '', '']
+draw_config:
+  key_w: 60
+  key_h: 56
+  footer_text: "Blank on NAV = the key's usual self. MACNAV overlays NAV when the switch is on Mac."
+  svg_extra_style: |
+    rect.nav { fill: #cfe3ff; }
+    @media (prefers-color-scheme: dark) { rect.nav { fill: #2f4a73; } }
